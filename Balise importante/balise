@@ -1,0 +1,229 @@
+🧱 1. Structure de base
+<!DOCTYPE html>
+
+Indique que le document utilise HTML5 (obligatoire, au tout début).
+
+<html>
+
+Balise racine de toute page HTML.
+Contient tout le document.
+
+<head>
+
+Zone invisible contenant les métadonnées (titre, CSS, scripts, charset…).
+
+<body>
+
+Tout le contenu visible : texte, images, formulaires, layout…
+
+📌 2. Balises essentielles de structure
+<header>
+
+En-tête de page : logo, menu, barre supérieure.
+
+<nav>
+
+Zone de navigation : liens principaux du site.
+
+<main>
+
+Contenu principal de la page (1 seul par page).
+
+<section>
+
+Section thématique d’une page (parties séparées).
+
+<article>
+
+Contenu indépendant : article de blog, post, carte…
+
+<aside>
+
+Contenu secondaire : sidebar, info complémentaire.
+
+<footer>
+
+Pied de page : contact, copyright, liens légaux.
+
+📄 3. Texte & typographie
+<h1> à <h6>
+
+Titres hiérarchiques.
+<h1> = titre principal ; <h6> = le plus petit.
+
+<p>
+
+Paragraphe de texte.
+
+<span>
+
+Petit élément inline pour styliser une partie du texte.
+
+<strong>
+
+Texte important → en gras + signification sémantique.
+
+<em>
+
+Texte mis en valeur → italique + signification sémantique.
+
+<br>
+
+Saut de ligne (à éviter sauf pour la poésie/adresse).
+
+🎨 4. Conteneurs
+<div>
+
+Bloc générique.
+Sans sémantique → utilisé pour structurer / styliser.
+
+<span>
+
+Version inline du div.
+
+🖼️ 5. Médias
+<img>
+
+Affiche une image.
+Attributs principaux : src, alt.
+
+<video>
+
+Vidéo intégrée, avec contrôles.
+
+<audio>
+
+Lecture audio.
+
+<canvas>
+
+Zone de dessin dynamique (JS) → animations, particules, jeux.
+
+🔗 6. Liens et navigation
+<a>
+
+Lien hypertexte (href=""), peut aussi servir pour scroll interne.
+
+🧰 7. Boutons
+<button>
+
+Bouton cliquable (submit, action JS…).
+
+📝 8. Formulaires (les plus importantes)
+<form>
+
+Définit un formulaire.
+
+<input>
+
+Champ (texte, mail, password, checkbox, radio, date…).
+
+<label>
+
+Associe un texte à un input (accessibilité + UX).
+
+<textarea>
+
+Zone de texte multilignes.
+
+<select>
+
+Liste déroulante.
+
+<option>
+
+Option dans un <select>.
+
+<fieldset>
+
+Groupe logique de champs.
+
+<legend>
+
+Titre d’un fieldset.
+
+🧱 9. Tableaux
+<table>
+
+Définit un tableau.
+
+<tr>
+
+Ligne du tableau.
+
+<td>
+
+Cellule (données).
+
+<th>
+
+Cellule d’en-tête (titre de colonne).
+
+<thead> / <tbody> / <tfoot>
+
+Organisation du tableau (utile pour l’accessibilité, tri…).
+
+🧩 10. Scripts et liens
+<link>
+
+Inclut des fichiers externes (CSS, polices…).
+Ne s’auto-ferme jamais.
+
+<script>
+
+Ajoute du JavaScript (ou en charge un externe).
+defer → chargé après le HTML (meilleure perf).
+
+<style>
+
+CSS directement dans le HTML (pas idéal en production).
+
+🔥 11. Balises modernes très utiles
+<template>
+
+Contenu invisible destiné à être cloné en JS.
+
+<dialog>
+
+Boîte modale native HTML5.
+
+<details>
+
+Zone repliable (accordéon sans JS).
+
+<summary>
+
+Titre cliquable d'un <details>.
+
+🏆 12. Attributs importants (bonus)
+id=""
+
+Identifie un élément de manière unique.
+
+class=""
+
+Pour le CSS et JS, peut être multiple.
+
+alt=""
+
+Texte alternatif → indispensable pour l’accessibilité.
+
+type=""
+
+Définit le type d’un input ou d’un script.
+
+href=""
+
+Lien pour <a>.
+
+src=""
+
+Source pour <img>, <script>, <video>…
+
+required
+
+Champ obligatoire dans un formulaire.
+
+placeholder=""
+
+Texte d’aide dans un input.

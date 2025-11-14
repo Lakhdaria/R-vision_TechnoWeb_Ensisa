@@ -1,0 +1,256 @@
+/* ============================
+   THEME & RESET
+============================ */
+
+:root {
+  --background: #f4f5fb;
+  --background-soft: #e5e7f0;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #6b7280;
+
+  --primary: #4c83ff;
+  --primary-100: rgba(76, 131, 255, 0.08);
+  --primary-200: rgba(76, 131, 255, 0.16);
+
+  --border: #d1d5db;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --shadow-soft: 0 14px 45px rgba(15, 23, 42, 0.08);
+
+  --error: #ef4444;
+  --success: #10b981;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #eef2ff, #e5e7eb 55%, #e5e5f7);
+  color: var(--text);
+}
+
+/* ============================
+   GLOBAL LAYOUT
+============================ */
+
+
+.container {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+
+/* ============================
+   PAGE FORM
+============================ */
+
+.page-form {
+  padding: 2.5rem 0 3rem;
+}
+
+.container-narrow {
+  max-width: 720px;
+}
+
+/* Titre / sous-titre */
+.page-title {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+  margin: 0 0 1.8rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ============================
+   CARD FORM
+============================ */
+
+.form-grid {
+  margin-top: 1rem;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 1.8rem 1.6rem 1.9rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+}
+
+/* INPUTS */
+.form-input {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-input label,
+.form-group legend {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.form-input input,
+.form-input select {
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+  background: color-mix(in oklab, var(--card) 92%, var(--background-soft));
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.form-input input:focus,
+.form-input select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary-200);
+  background: #ffffff;
+}
+
+/* FIELDSETS (checkbox/radio) */
+
+.form-group {
+  border-radius: 0.9rem;
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  padding: 0.9rem 1rem 0.85rem;
+  background: color-mix(in oklab, var(--card) 94%, var(--background-soft));
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-weight: 400;
+  font-size: 0.93rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.form-group input[type="checkbox"],
+.form-group input[type="radio"] {
+  accent-color: var(--primary);
+}
+
+/* Erreurs */
+.error-msg {
+  min-height: 1.1rem;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  color: var(--error);
+}
+
+/* GRID UTILITIES */
+.full {
+  grid-column: 1 / -1;
+}
+
+/* BOUTON */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.18s ease transform, 0.18s ease box-shadow,
+    0.18s ease background-color;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #f9fafb;
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.32);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 40px rgba(37, 99, 235, 0.38);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
+}
+
+/* ============================
+   TOAST
+============================ */
+
+.toast {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  box-shadow: 0 14px 45px rgba(15, 23, 42, 0.28);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 60;
+}
+
+.toast.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.toast-icon {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--success);
+}
+
+.toast-message {
+  font-size: 0.85rem;
+}
+
+/* ============================
+   RESPONSIVE FORM
+============================ */
+
+@media (max-width: 720px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    padding: 1.35rem 1.15rem 1.4rem;
+    gap: 1rem;
+  }
+
+  .actions {
+    justify-content: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

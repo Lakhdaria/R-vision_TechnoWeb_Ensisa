@@ -1,0 +1,40 @@
+Ce que tu tapes	Ce que VS Code génère
+
+! + entrée --> 	Structure HTML5 complète
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+
+
+div + Tab	<div></div>
+
+.box + Tab	<div class="box"></div>
+
+#header + Tab	<div id="header"></div>
+
+ul>li*5 + Tab	Liste <ul> contenant 5 <li>
+<ul>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+</ul>
+
+form>input:text+input:email+input:submit	Formulaire prêt
+
+.card>.title{Titre}+p{Hello}	<div class="card"><div class="title">Titre</div><p>Hello</p></div>
+
+img + Tab	<img src="" alt="">
+
+a:link	<a href="http://"></a>
+
+button.btn.primary	<button class="btn primary"></button>

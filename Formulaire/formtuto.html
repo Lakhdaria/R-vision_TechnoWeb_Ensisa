@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<!-- Indique au navigateur que le document est en HTML5 -->
+
+<html lang="fr">
+<!-- Élément racine de la page, avec la langue principale : français -->
+
+<head>
+  <!-- En-tête du document (métadonnées, titre, liens CSS/JS) -->
+
+  <meta charset="UTF-8" />
+  <!-- Encodage des caractères en UTF-8 (support accents, caractères spéciaux) -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Rendre la page responsive : largeur = largeur de l’écran, zoom initial à 1 -->
+
+  <title>MonSite — Formulaire</title>
+  <!-- Titre affiché dans l’onglet du navigateur -->
+
+  <!-- Feuille de styles spécifique au tuto -->
+  <link rel="stylesheet" href="form.css" />
+  <!-- Lien vers le fichier CSS qui stylise cette page -->
+
+  <!-- JS global (burger, thème, validation, etc.) -->
+  <script src="script.js" defer></script>
+  <!-- Lien vers le script JavaScript, exécuté après le chargement du HTML (defer) -->
+</head>
+
+<body>
+  <!-- Corps de la page, tout ce qui est visible à l’écran -->
+
+  <!-- MAIN : contenu principal de la page -->
+  <main class="page-form">
+    <!-- Élément principal qui contient le formulaire, avec une classe pour le styliser -->
+
+    <div class="toast" id="form-toast" role="status" aria-live="polite" aria-atomic="true">
+      <!-- Zone de notification (toast) pour afficher les messages de succès/erreur -->
+      <span class="toast-icon" aria-hidden="true"></span>
+      <!-- Icône visuelle du toast (cercle vert/rouge, etc.), cachée aux lecteurs d’écran -->
+
+      <span class="toast-message" id="form-toast-message"></span>
+      <!-- Texte du message affiché dans le toast, rempli en JS -->
+    </div>
+
+    <div class="container container-narrow">
+      <!-- Conteneur centré et limité en largeur pour le contenu -->
+
+      <h1 class="page-title">Formulaire</h1>
+      <!-- Titre principal de la page -->
+
+      <form id="formulaire" class="form-grid" novalidate>
+        <!-- Formulaire HTML ; id pour le ciblage JS, classes pour la mise en page en grille
+             `novalidate` désactive la validation HTML par défaut pour utiliser ta propre logique JS -->
+
+        <div class="form-input">
+          <!-- Bloc regroupant un label, un input et le message d’erreur associé -->
+          <label for="votre-prenom">Prénom</label>
+          <!-- Label associé à l’input "votre-prenom" (via l’attribut for) -->
+
+          <input
+            type="text"
+            id="votre-prenom"
+            name="prenom"
+            placeholder="Entrez votre prénom"
+            required
+          />
+          <!-- Champ texte pour le prénom ; `required` = obligatoire -->
+
+          <small class="error-msg"></small>
+          <!-- Petite zone pour afficher un message d’erreur spécifique à ce champ -->
+        </div>
+
+        <div class="form-input">
+          <label for="votre-nom">Nom</label>
+          <!-- Label pour le champ nom -->
+
+          <input
+            type="text"
+            id="votre-nom"
+            name="nom"
+            placeholder="Entrez votre nom"
+            required
+          />
+          <!-- Champ texte pour le nom, obligatoire -->
+
+          <small class="error-msg"></small>
+          <!-- Message d’erreur dédié à ce champ -->
+        </div>
+
+        <div class="form-input">
+          <label for="mail">E-mail</label>
+          <!-- Label pour l’e-mail -->
+
+          <input
+            type="email"
+            id="mail"
+            name="email"
+            placeholder="prenom.nom@uha.fr"
+            required
+          />
+          <!-- Champ de type email (validation du format par le navigateur), obligatoire -->
+
+          <small class="error-msg"></small>
+        </div>
+
+        <div class="form-input">
+          <label for="tel">Téléphone</label>
+          <!-- Label pour le téléphone -->
+
+          <input
+            type="tel"
+            id="tel"
+            name="telephone"
+            placeholder="Votre numéro de téléphone"
+          />
+          <!-- Champ de type téléphone, non obligatoire -->
+
+        </div>
+
+        <div class="form-input">
+          <label for="date">Date de naissance</label>
+          <!-- Label pour la date de naissance -->
+
+          <input
+            type="date"
+            id="date"
+            name="date_naissance"
+            required
+          />
+          <!-- Champ de type date (sélecteur de date natif du navigateur), obligatoire -->
+
+        </div>
+
+        <div class="form-input">
+          <label for="select">Spécialité</label>
+          <!-- Label pour la liste déroulante de spécialités -->
+
+          <select name="select" id="select" required>
+            <!-- Liste déroulante (select) obligatoire -->
+            <option value="">-- Sélectionnez une spécialité --</option>
+            <!-- Option par défaut (valeur vide = non valide si required) -->
+
+            <option value="Informatique">Informatique et Réseaux</option>
+            <option value="Mécanique">Mécanique</option>
+            <option value="Langues">Langues</option>
+            <option value="Industriel">Industriel</option>
+            <!-- Différentes options possibles pour la spécialité -->
+          </select>
+
+        </div>
+
+        <fieldset class="form-group full" id="clubs">
+          <!-- Groupe de champs pour les clubs, fieldset = groupe logique de formulaire -->
+          <legend>Clubs</legend>
+          <!-- Titre du groupe, lu par les lecteurs d’écran -->
+
+          <label>
+            <!-- Label englobant la case à cocher + le texte -->
+            <input type="checkbox" name="clubs" value="lecture" />
+            <!-- Checkbox pour le club de lecture ; name commun `clubs` permet d’envoyer plusieurs valeurs -->
+            Club de lecture
+          </label>
+
+          <label>
+            <input type="checkbox" name="clubs" value="sport" />
+            Club de sport
+          </label>
+
+          <label>
+            <input type="checkbox" name="clubs" value="langues" />
+            Club de langues
+          </label>
+
+          <label>
+            <input type="checkbox" name="clubs" value="informatique" />
+            Club d’informatique
+          </label>
+
+        </fieldset>
+
+        <fieldset class="form-group full" id="options">
+          <!-- Deuxième groupe de champs, cette fois pour les options de langue (radio) -->
+          <legend>Options</legend>
+
+          <label>
+            <input type="radio" name="option_langue" value="nl" />
+            <!-- Bouton radio pour l’option Hollandais ; même name = un seul choix possible -->
+            Option Hollandais
+          </label>
+
+          <label>
+            <input type="radio" name="option_langue" value="de" />
+            Option Allemand
+          </label>
+
+        </fieldset>
+
+        <div class="actions full">
+          <!-- Bloc dédié aux actions (ici le bouton envoyer), en pleine largeur de la grille -->
+          <button
+            type="submit"
+            id="button"
+            class="btn btn-primary"
+          >
+            Envoyer
+          </button>
+          <!-- Bouton de soumission du formulaire
+               type="submit" déclenche l’événement submit (qu'on peut paramétrer en JS) -->
+        </div>
+      </form>
+      <!-- Fin du formulaire -->
+    </div>
+    <!-- Fin du conteneur centré -->
+  </main>
+  <!-- Fin de la zone principale -->
+
+</body>
+<!-- Fin du corps du document -->
+
+</html>
+<!-- Fin du document HTML --
+

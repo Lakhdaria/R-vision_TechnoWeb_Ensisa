@@ -1,0 +1,79 @@
+/* Centrer proprement l’exemple dans la page (optionnel) */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f3f4f6;
+  margin: 0;
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 140px;
+}
+
+/* Le carré initial */
+.shape {
+  width: 120px;
+  height: 120px;
+  background: #4f7cff;
+  border-radius: 8px;
+
+  /* Animation lors d’un changement d’état */
+  transition: 
+    width 0.4s ease,
+    height 0.4s ease,
+    background-color 0.4s ease,
+    border-radius 0.4s ease,
+    transform 0.4s ease;
+}
+
+/* Transformation au survol */
+.shape:hover {
+  width: 220px;
+  height: 90px;
+  background: #9b5cf0;
+  border-radius: 20px;
+  transform: translateY(-4px);
+}
+
+
+
+
+
+/* La forme de départ */
+.box {
+  width: 120px;
+  height: 120px;
+  background: #4f7cff;
+  border-radius: 8px;
+  /* Animation */
+  animation: morph 2.5s ease-in-out infinite alternate;
+}
+
+/* Animation keyframes */
+@keyframes morph {
+  0% {
+    width: 120px;
+    height: 120px;
+    background: #4f7cff;
+    border-radius: 8px;
+  }
+
+  50% {
+    width: 200px;
+    height: 80px;
+    background: #7f58ff;
+    border-radius: 20px;
+  }
+
+  100% {
+    width: 150px;
+    height: 150px;
+    background: #d14bff;
+    border-radius: 50px;
+  }
+}
